@@ -461,11 +461,21 @@ footer a:hover {
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  color: var(--muted);
-  font-size: 0.82rem;
+  height: 44px;
+  width: auto;
+  margin-bottom: 1.25rem;
+  opacity: 0.85;
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 1.25rem;
+  opacity: 0.85;
+}
+
+.project-link {
+  text-decoration: none;
 }
 
 /* ── ANIMATIONS ── */
@@ -487,17 +497,6 @@ footer a:hover {
 
 #home .hero-img-wrap {
   animation: fadeUp 0.7s 0.15s ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 /* ── PROJECT CATEGORIES (home page) ── */
@@ -634,4 +633,51 @@ footer a:hover {
   font-size: 1.6rem;
   color: var(--accent);
   margin-bottom: 0.5rem;
+}
+
+.flip {
+  perspective: 1000px;
+  height: 100%;
+}
+
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s;
+}
+
+.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-side {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: .5rem;
+  backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-qr {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+}
+
+.flip-qr img {
+  max-width: 80%;
+  height: auto;
+}
+
+.flip-btn {
+  padding: .4rem;
+  background: none;
+  color: inherit;
+  border: 1px solid;
+  border-radius: 8px;
 }
